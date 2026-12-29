@@ -42,3 +42,10 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Creating tables safely:** Using `CREATE TABLE IF NOT EXISTS` prevents errors if you run the script more than once.
 - **Preventing SQL injection (`?` placeholders):** Passing values with `(?, ?)` instead of pasting strings directly into SQL keeps queries safe and avoids formatting bugs.
 - **Saving and closing:** `conn.commit()` saves your changes (like `INSERT` and `UPDATE`) to the file, `fetchall()` grabs the matching rows as a Python list, and `conn.close()` closes the connection cleanly.
+
+## 04_sklearn_classifier.py 
+## What I learned
+- **Features (`X`) vs. Labels (`y`):** `X` holds the input data (`study_hours`, `practice_problems`) and `y` holds the answers the model tries to predict (`1` = passed, `0` = needs review).
+- **Splitting train and test data:** `train_test_split(...)` holds back 25% of the data (`test_size=0.25`) so you can test the model on examples it hasn't seen yet, and `random_state=42` keeps the split repeatable every time you run it.
+- **Fit, then predict:** `model.fit(X_train, y_train)` trains the `LogisticRegression` model on the training data, and `model.predict(X_test)` makes predictions on the test data.
+- **Checking accuracy:** `accuracy_score(y_test, preds)` compares the model's predictions to the real test answers to give a simple score between `0.0` and `1.0`.
