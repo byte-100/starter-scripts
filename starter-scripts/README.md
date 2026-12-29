@@ -2,7 +2,6 @@
 
 A collection of small Python scripts for practicing data work, automation, and interview prep inside an isolated virtual environment.
 
-## 01_Pandas_Summary 
 
 ## Project Structure
 
@@ -20,7 +19,7 @@ source .venv/bin/activate
 python -m pip install -r starter-scripts/requirements.txt
 python starter-scripts/scripts/01_pandas_summary.p
 ```
-
+## 01_Pandas_Summary 
 ## What I Learned
 
 - **Where `.gitignore` goes matters:** If your `.venv` folder is at the top level of your repo, your `.gitignore` file needs to be there too. Otherwise, Git tries to track thousands of extra files.
@@ -28,3 +27,12 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Terminal vs. VS Code:** Just because VS Code shows a warning (like `reportMissingModuleSource` on `import pandas as pd`) doesn't always mean your code is broken. If it runs in your terminal with `.venv` active, you just need to tell VS Code to use that same `.venv` Python.
 - **Installing packages safely:** Turn on your `.venv` first (`source .venv/bin/activate`) before running `pip install`, so packages stay inside your project instead of going to your global Mac Python.
 - **Getting unstuck in the terminal:** Press `q` to exit Git viewers, to leave the Python prompt.
+
+## 02_numpy_metric
+## What I Learned 
+### `02_numpy_metric.py` — NumPy Basics
+- **NumPy arrays vs. Python lists:** `np.array(...)` lets you do math across a whole list of numbers at once instead of writing a `for` loop.
+- **Quick stats built in:** `.mean()` gives the average and `.std()` gives the standard deviation (how spread out the scores are), so you don't have to calculate them by hand.
+- **Filtering with one line (boolean indexing):** `scores[scores > scores.mean()]` checks every score against the average and keeps only the ones that are higher.
+- **Clean output:** `:.2f` rounds numbers to 2 decimal places in f-strings, and `.tolist()` converts a NumPy array back into a normal Python list so it prints cleanly with commas.
+- **Running inside `.venv`:** Since NumPy is already installed in `.venv` (alongside pandas), keeping `.venv` active lets you run the script right away with no extra setup.
