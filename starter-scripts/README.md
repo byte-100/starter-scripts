@@ -21,7 +21,6 @@ python starter-scripts/scripts/01_pandas_summary.p
 ```
 ## 01_Pandas_Summary 
 ## What I Learned
-
 - **Where `.gitignore` goes matters:** If your `.venv` folder is at the top level of your repo, your `.gitignore` file needs to be there too. Otherwise, Git tries to track thousands of extra files.
 - **Greyed-out files are a good sign:** Seeing `.venv` dimmed in VS Code just means Git is ignoring it like it should—Python can still use it normally.
 - **Terminal vs. VS Code:** Just because VS Code shows a warning (like `reportMissingModuleSource` on `import pandas as pd`) doesn't always mean your code is broken. If it runs in your terminal with `.venv` active, you just need to tell VS Code to use that same `.venv` Python.
@@ -30,9 +29,16 @@ python starter-scripts/scripts/01_pandas_summary.p
 
 ## 02_numpy_metric
 ## What I Learned 
-### `02_numpy_metric.py` — NumPy Basics
 - **NumPy arrays vs. Python lists:** `np.array(...)` lets you do math across a whole list of numbers at once instead of writing a `for` loop.
 - **Quick stats built in:** `.mean()` gives the average and `.std()` gives the standard deviation (how spread out the scores are), so you don't have to calculate them by hand.
 - **Filtering with one line (boolean indexing):** `scores[scores > scores.mean()]` checks every score against the average and keeps only the ones that are higher.
 - **Clean output:** `:.2f` rounds numbers to 2 decimal places in f-strings, and `.tolist()` converts a NumPy array back into a normal Python list so it prints cleanly with commas.
 - **Running inside `.venv`:** Since NumPy is already installed in `.venv` (alongside pandas), keeping `.venv` active lets you run the script right away with no extra setup.
+
+## 03_sqlite_crud.py 
+## What I learned 
+- **Built into Python:** `sqlite3` comes pre-installed with Python, so you don't need to install anything new inside `.venv` to create and query a local database.
+- **Database file & cursor:** `sqlite3.connect("tracker.db")` creates a local database file if it doesn't exist yet, and `conn.cursor()` gives you the tool to run SQL commands on it.
+- **Creating tables safely:** Using `CREATE TABLE IF NOT EXISTS` prevents errors if you run the script more than once.
+- **Preventing SQL injection (`?` placeholders):** Passing values with `(?, ?)` instead of pasting strings directly into SQL keeps queries safe and avoids formatting bugs.
+- **Saving and closing:** `conn.commit()` saves your changes (like `INSERT` and `UPDATE`) to the file, `fetchall()` grabs the matching rows as a Python list, and `conn.close()` closes the connection cleanly.
