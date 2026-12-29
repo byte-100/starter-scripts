@@ -1,6 +1,34 @@
-### Dictionary / Glossary Terms for Script #1
+### Dictionary / Glossary Terms 
+
+### Pandas Summary 01_pandas_summary.py
 * **DataFrame:** A 2D labeled table (rows and columns), similar to a SQL table or spreadsheet sheet.
 * **GroupBy (`groupby`):** A split-apply-combine operation that buckets rows sharing a key (here, `member`) before computing metrics.
 * **Aggregation (`agg`):** Collapsing multiple rows in a group into single summary values (`sum`, `count`, `mean`).
 * **`as_index=False`:** Keeps the grouping column (`member`) as a normal column instead of moving it into the row index, making exports and sorting cleaner.
 * **Deterministic sorting (`sort_values`):** Orders output consistently; note that ties in `total_hours` keep their relative order unless you add a tie-breaker column.
+
+## NumPy Terms (`02_numpy_metric.py`)
+- **Array:** A NumPy list of numbers that lets you do math on all of them at the same time.
+- **Mean:** The average.
+- **Standard Deviation (Std Dev):** How spread out the numbers are from the average.
+- **Boolean Indexing:** Filtering a list by keeping only the numbers that pass a rule (like "higher than the average").
+- **`.tolist()`:** Turns a NumPy array back into a normal Python list so it prints neatly.
+
+## SQLite Terms (`03_sqlite_crud.py`)
+- **CRUD:** The four basic database actions: **C**reate, **R**ead, **U**pdate, and **D**elete.
+- **Connection:** The open link between your Python script and your database file.
+- **Cursor:** The tool Python uses to send SQL commands to the database.
+- **Primary Key:** A unique ID number for each row so nothing gets mixed up.
+- **`?` Placeholders:** Safe blank spots in a SQL command where Python fills in your values so it doesn't break or get hacked.
+- **Commit:** Pressing "save" so your database changes stick.
+- **`.fetchall()`:** Grabs all the matching rows from a search and puts them in a list.
+
+## Scikit-Learn Terms (`04_sklearn_classifier.py`)
+- **Features (`X`):** The clues or input info the model looks at (like study hours).
+- **Target (`y`):** The right answer the model is trying to guess (like pass or fail).
+- **Train/Test Split:** Splitting your data so the model learns from one part and gets quizzed on a different part.
+- **`random_state`:** A number that makes the random split happen the exact same way every time.
+- **Logistic Regression:** A simple model that learns to sort things into two groups (like `0` or `1`).
+- **Fit:** The "studying" step where the model learns from the training data.
+- **Predict:** The "guessing" step where the model tries to answer new questions.
+- **Accuracy Score:** What percent of guesses the model got right (from `0.0` to `1.0`).
