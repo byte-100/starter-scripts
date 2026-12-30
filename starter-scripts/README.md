@@ -63,3 +63,27 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Stacking layers in order:** `tf.keras.Sequential([...])` passes data straight from one layer to the next—here, a hidden `Dense(8)` layer into a `Dense(1)` output layer.
 - **Activation functions matter:** `"relu"` keeps positive signals and zeroes out negatives in the hidden layer, while `"sigmoid"` squashes the final output into a `0.0` to `1.0` probability.
 - **Converting outputs to NumPy:** `.numpy()` turns the TensorFlow tensor returned by `model(x_sample)` into a standard NumPy array for clean printing.
+
+## Hugging Face Pipeline Terms (`07_hf_pipeline.py`)
+### What I learned 
+
+- **Pipeline:** A ready-made inference wrapper that handles text prep, model execution, and output formatting in one step.
+- **Sentiment Analysis:** Classifying text polarity (such as positive or negative tone) along with a confidence score.
+- **Batch Inference:** Scoring multiple inputs in a single call to amortize overhead.
+- **Pre-trained Weights:** Saved parameters from prior training that let you run inference without training from scratch.
+- **Model Revision (`revision`):** A specific commit hash (like `714eb0f`) that locks the exact snapshot of a model so updates cannot silently swap files.
+- **`trust_remote_code=False`:** A safety flag that blocks custom Python code hosted inside a model repository from executing locally.
+- **`.safetensors`:** A weight file format designed to store raw tensor data safely without running arbitrary code when loaded (safer than legacy pickle files).
+- **Local Cache / `HF_HUB_OFFLINE=1`:** Models download once to local disk; setting `HF_HUB_OFFLINE=1` forces future runs to use cached files with no network requests.
+- **`HF_TOKEN`:** An optional authentication token for higher download rate limits or gated models; not required for public models.
+
+(Connected & Local)
+- **Run command:**
+```bash
+1st (Original): Old unpinned file → python starter-scripts/scripts/07_hf_pipeline.py
+
+2nd (Offline): Same command with the env flag to block network calls → HF_HUB_OFFLINE=1 python starter-scripts/scripts/07_hf_pipeline.py
+
+3rd (New/Pinned): New file with model, revision="714eb0f", and trust_remote_code=False → python starter-scripts/scripts/07_hf_pipeline.py
+```
+![alt text](<Screenshot 2026-12-30 at 8.01.21 AM.png>)
