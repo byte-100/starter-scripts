@@ -12,13 +12,6 @@ A collection of small Python scripts for practicing data work, automation, and i
 
 ## Quick Start (Running Scripts)
 
-From the outer project root where `.venv` lives:
-
-```bash
-source .venv/bin/activate
-python -m pip install -r starter-scripts/requirements.txt
-python starter-scripts/scripts/01_pandas_summary.p
-```
 ## 01_Pandas_Summary 
 ## What I Learned
 - **Where `.gitignore` goes matters:** If your `.venv` folder is at the top level of your repo, your `.gitignore` file needs to be there too. Otherwise, Git tries to track thousands of extra files.
@@ -26,6 +19,14 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Terminal vs. VS Code:** Just because VS Code shows a warning (like `reportMissingModuleSource` on `import pandas as pd`) doesn't always mean your code is broken. If it runs in your terminal with `.venv` active, you just need to tell VS Code to use that same `.venv` Python.
 - **Installing packages safely:** Turn on your `.venv` first (`source .venv/bin/activate`) before running `pip install`, so packages stay inside your project instead of going to your global Mac Python.
 - **Getting unstuck in the terminal:** Press `q` to exit Git viewers, to leave the Python prompt.
+
+From the outer project root where `.venv` lives:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r starter-scripts/requirements.txt
+python starter-scripts/scripts/01_pandas_summary.p
+```
 
 ## 02_numpy_metric
 ## What I Learned 
@@ -64,7 +65,7 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Activation functions matter:** `"relu"` keeps positive signals and zeroes out negatives in the hidden layer, while `"sigmoid"` squashes the final output into a `0.0` to `1.0` probability.
 - **Converting outputs to NumPy:** `.numpy()` turns the TensorFlow tensor returned by `model(x_sample)` into a standard NumPy array for clean printing.
 
-## Hugging Face Pipeline Terms (`07_hf_pipeline.py`)
+## 07_hf_pipeline.py
 ### What I learned 
 
 - **Pipeline:** A ready-made inference wrapper that handles text prep, model execution, and output formatting in one step.
@@ -90,6 +91,38 @@ python starter-scripts/scripts/01_pandas_summary.p
 ![alt text](github2.png)
 ![alt text](<github3.png>)
 ![alt text](<clear cache.png>)
+
+
+### PriorityQueue.java
+
+### What is it
+A standalone Java demo that models tasks with a numeric priority (`1` = highest) and drains them in priority order using `java.util.PriorityQueue`. Unlike a standard first-in, first-out queue, the lowest number always comes out first.
+
+### What I learned 
+- **Java doesn't use `.venv` or `pip`:** `.venv` and `pip` are only for Python libraries. Java compiles and runs on its own JDK/JVM toolchain using `javac` and `java`, completely separate from your Python environment.
+- **Compiling to `/tmp/java-out` keeps Git clean:** Running `javac -d /tmp/java-out` puts compiled `.class` files in a temporary macOS folder outside your repo, so you don't accidentally commit build clutter. Not seeing `/tmp/java-out` in VS Code or GitHub Desktop is a good sign.
+- **Class names can collide with imports:** Naming the file and class `PriorityQueue.java` caused an error because it clashed with `java.util.PriorityQueue`. Renaming it to `PriorityQueueDemo.java` fixed the collision and matched Java's filename rule.
+- **How `PriorityQueue` orders tasks:** Java's `PriorityQueue` is a min-heap by default, so lower numbers come out first (`1` before `2` before `3`). Implementing `Comparable<Task>` and `compareTo()` tells Java to sort tasks by their `priority` number, and `poll()` removes them one by one until empty.
+- **Python has priority queues too:** Using Java here wasn't because Python lacks the data structure (Python has `heapq` and `queue.PriorityQueue`)—it's to practice Java OOP and collections alongside the Python scripts.
+- **Reading `git status` before committing:** Seeing `modified` or `untracked` files means changes are sitting in your working folder ready to be staged—either with `git add` in `bash` or by checking them off in GitHub Desktop.
+A small Java file that stores tasks in a `java.util.PriorityQueue` and pulls them out by priority order instead of the order they were added. Lower priority numbers run first (`1` before `2` before `3`).
+
+**Run it:**
+```bash
+
+#### Quick Start (Clean Build Outside the Repo)
+```bash
+# 1. Verify JDK tools (no .venv or pip required)
+javac -version && java -version
+
+# 2. Create a scratch output folder and compile into it
+mkdir -p /tmp/java-out
+javac -d /tmp/java-out starter-scripts/scripts/PriorityQueueDemo.java
+
+# 3. Run the compiled bytecode on the JVM
+java -cp /tmp/java-out PriorityQueueDemo
+
+
 
 
 
