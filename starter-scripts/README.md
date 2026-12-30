@@ -107,22 +107,14 @@ A standalone Java demo that models tasks with a numeric priority (`1` = highest)
 - **Reading `git status` before committing:** Seeing `modified` or `untracked` files means changes are sitting in your working folder ready to be staged—either with `git add` in `bash` or by checking them off in GitHub Desktop.
 A small Java file that stores tasks in a `java.util.PriorityQueue` and pulls them out by priority order instead of the order they were added. Lower priority numbers run first (`1` before `2` before `3`).
 
-**Run it:**
-```bash
-
-#### Quick Start (Clean Build Outside the Repo)
 ```bash
 # 1. Verify JDK tools (no .venv or pip required)
 javac -version && java -version
-
 # 2. Create a scratch output folder and compile into it
 mkdir -p /tmp/java-out
 javac -d /tmp/java-out starter-scripts/scripts/PriorityQueueDemo.java
-
 # 3. Run the compiled bytecode on the JVM
 java -cp /tmp/java-out PriorityQueueDemo
-
-
-
+```
 
 
