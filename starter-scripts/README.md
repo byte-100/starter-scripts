@@ -57,3 +57,9 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Linear layer math:** `nn.Linear(3, 1)` takes 3 input features per row and outputs 1 number per row using learned weights plus a bias (`(4, 3)` in → `(4, 1)` out).
 - **Detaching for printing:** `.detach()` returns a tensor view disconnected from the autograd computation graph, which is a clean habit when inspecting outputs outside training loops.
 
+### 06_keras_model.py
+## What I learned 
+- **Explicit input shape:** `tf.keras.layers.Input(shape=(2,))` defines that each row has 2 features, letting Keras build the layer weights right away.
+- **Stacking layers in order:** `tf.keras.Sequential([...])` passes data straight from one layer to the next—here, a hidden `Dense(8)` layer into a `Dense(1)` output layer.
+- **Activation functions matter:** `"relu"` keeps positive signals and zeroes out negatives in the hidden layer, while `"sigmoid"` squashes the final output into a `0.0` to `1.0` probability.
+- **Converting outputs to NumPy:** `.numpy()` turns the TensorFlow tensor returned by `model(x_sample)` into a standard NumPy array for clean printing.
