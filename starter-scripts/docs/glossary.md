@@ -40,3 +40,12 @@
 - **Shape (`.shape`):** The dimensions of a tensor—for example, `(4, 3)` means 4 rows and 3 columns.
 - **Linear Layer (`nn.Linear`):** A basic neural network layer that multiplies inputs by weights and adds a bias (`in_features` → `out_features`).
 - **`.detach()`:** Detaches a tensor from gradient tracking so you can safely inspect or convert values without tying them to backpropagation.
+
+## Keras_Model Terms (`06_keras_model.py`)
+- **Sequential Model:** A stack of layers where data flows straight through in one line from first to last.
+- **Input Layer (`Input`):** Declares the expected shape of a single data sample (here, 2 features).
+- **Dense Layer:** A standard fully connected layer where every neuron connects to every input from the previous layer.
+- **ReLU (`"relu"`):** An activation function that outputs `0` for negative values and keeps positive values as-is.
+- **Sigmoid (`"sigmoid"`):** An activation function that squashes numbers into a `0` to `1` range, commonly used for yes/no probabilities.
+- **`.numpy()`:** Converts a TensorFlow tensor into a regular NumPy array.
+
