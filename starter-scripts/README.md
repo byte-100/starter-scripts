@@ -87,3 +87,6 @@ python starter-scripts/scripts/01_pandas_summary.p
 3rd (New/Pinned): New file with model, revision="714eb0f", and trust_remote_code=False → python starter-scripts/scripts/07_hf_pipeline.py
 ```
 ![alt text](<Screen shot for github.png>)
+![alt text](github2.png)
+![alt text](<github 3.png>)
+
