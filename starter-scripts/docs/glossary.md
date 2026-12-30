@@ -32,3 +32,11 @@
 - **Fit:** The "studying" step where the model learns from the training data.
 - **Predict:** The "guessing" step where the model tries to answer new questions.
 - **Accuracy Score:** What percent of guesses the model got right (from `0.0` to `1.0`).
+
+## Pytorch_linear Terms ('05_pytorch_linear.py')
+- **Tensor:** PyTorch's version of a NumPy array that can also track gradients and run on GPUs.
+- **Seed (`torch.manual_seed`):** A starting number that makes "random" tensors and weights repeatable across runs.
+- **Batch:** A small group of examples processed together in one pass (here, 4 samples at a time).
+- **Shape (`.shape`):** The dimensions of a tensor—for example, `(4, 3)` means 4 rows and 3 columns.
+- **Linear Layer (`nn.Linear`):** A basic neural network layer that multiplies inputs by weights and adds a bias (`in_features` → `out_features`).
+- **`.detach()`:** Detaches a tensor from gradient tracking so you can safely inspect or convert values without tying them to backpropagation.
