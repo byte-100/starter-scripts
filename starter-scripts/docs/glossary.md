@@ -49,3 +49,9 @@
 - **Sigmoid (`"sigmoid"`):** An activation function that squashes numbers into a `0` to `1` range, commonly used for yes/no probabilities.
 - **`.numpy()`:** Converts a TensorFlow tensor into a regular NumPy array.
 
+### `hf_pipeline_demo.py` — Hugging Face Sentiment Pipeline
+- **High-level task wrapper:** `pipeline("sentiment-analysis")` bundles tokenization, a pre-trained model, and post-processing into one callable object.
+- **Batch inference:** Passing a list of strings returns one dictionary per input, keeping output order aligned with the source texts.
+- **Readable output loop:** Iterating with `for item in results:` prints each label and confidence score cleanly without extra formatting code.
+- **First-run download behavior:** The initial execution pulls weights locally, so subsequent runs finish faster once cached.
+
