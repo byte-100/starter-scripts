@@ -8,7 +8,7 @@ A collection of small Python scripts for practicing data work, automation, and i
 - `requirements.txt` — Python packages needed to run the scripts
 
 
-## 01_Pandas_Summary.py
+## 01_Pandas_Summary.py - Built a Pandas aggregation script (pandas_summary.py) that groups event logs by contributor to calculate total hours, funds raised, and event counts, designed to transition from sample data to CSV exports.
 ## What I Learned
 - **Where `.gitignore` goes matters:** If your `.venv` folder is at the top level of your repo, your `.gitignore` file needs to be there too. Otherwise, Git tries to track thousands of extra files.
 - **Greyed-out files are a good sign:** Seeing `.venv` dimmed in VS Code just means Git is ignoring it like it should—Python can still use it normally.
@@ -24,7 +24,7 @@ python -m pip install -r starter-scripts/requirements.txt
 python starter-scripts/scripts/01_pandas_summary.p
 ```
 
-## 02_numpy_metric.py
+## 02_numpy_metric.py - Created a vectorized NumPy benchmarking script (numpy_metrics.py) to compute mean, standard deviation, and above-average threshold metrics for performance analysis.
 ## What I Learned 
 - **NumPy arrays vs. Python lists:** `np.array(...)` lets you do math across a whole list of numbers at once instead of writing a `for` loop.
 - **Quick stats built in:** `.mean()` gives the average and `.std()` gives the standard deviation (how spread out the scores are), so you don't have to calculate them by hand.
@@ -89,10 +89,7 @@ python starter-scripts/scripts/01_pandas_summary.p
 ![alt text](<clear cache.png>)
 
 
-### PriorityQueue.java
-
-### What is it
-A standalone Java demo that models tasks with a numeric priority (`1` = highest) and drains them in priority order using `java.util.PriorityQueue`. Unlike a standard first-in, first-out queue, the lowest number always comes out first.
+### PriorityQueue.java - A standalone Java demo that models tasks with a numeric priority (`1` = highest) and drains them in priority order using `java.util.PriorityQueue`. Unlike a standard first-in, first-out queue, the lowest number always comes out first.
 
 ### What I learned 
 - **Java doesn't use `.venv` or `pip`:** `.venv` and `pip` are only for Python libraries. Java compiles and runs on its own JDK/JVM toolchain using `javac` and `java`, completely separate from your Python environment.
