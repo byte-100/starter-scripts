@@ -1,10 +1,3 @@
-"""Volunteer Hours & Fundraiser Aggregator.
-
-Aggregates volunteer event logs by member to compute total hours,
-total funds raised, and event counts. Currently uses sample data so it
-runs immediately; swap in pd.read_csv(...) for real CSV exports.
-"""
-
 import pandas as pd
 
 
