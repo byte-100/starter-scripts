@@ -32,7 +32,7 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Clean output:** `:.2f` rounds numbers to 2 decimal places in f-strings, and `.tolist()` converts a NumPy array back into a normal Python list so it prints cleanly with commas.
 - **Running inside `.venv`:** Since NumPy is already installed in `.venv` (alongside pandas), keeping `.venv` active lets you run the script right away with no extra setup.
 
-## 03_sqlite_crud.py 
+## 03_sqlite_crud.py - Developed a SQLite CRUD utility (sqlite_crud.py) using parameterized SQL queries to create relational tables, manage task records, and retrieve filtered status reports.
 ## What I learned 
 - **Built into Python:** `sqlite3` comes pre-installed with Python, so you don't need to install anything new inside `.venv` to create and query a local database.
 - **Database file & cursor:** `sqlite3.connect("tracker.db")` creates a local database file if it doesn't exist yet, and `conn.cursor()` gives you the tool to run SQL commands on it.
@@ -40,14 +40,14 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Preventing SQL injection (`?` placeholders):** Passing values with `(?, ?)` instead of pasting strings directly into SQL keeps queries safe and avoids formatting bugs.
 - **Saving and closing:** `conn.commit()` saves your changes (like `INSERT` and `UPDATE`) to the file, `fetchall()` grabs the matching rows as a Python list, and `conn.close()` closes the connection cleanly.
 
-## 04_sklearn_classifier.py 
+## 04_sklearn_classifier.py - Built an end-to-end Scikit-learn classification pipeline (sklearn_classifier.py) with reproducible train/test splitting and accuracy evaluation to model binary outcome predictions.
 ## What I learned
 - **Features (`X`) vs. Labels (`y`):** `X` holds the input data (`study_hours`, `practice_problems`) and `y` holds the answers the model tries to predict (`1` = passed, `0` = needs review).
 - **Splitting train and test data:** `train_test_split(...)` holds back 25% of the data (`test_size=0.25`) so you can test the model on examples it hasn't seen yet, and `random_state=42` keeps the split repeatable every time you run it.
 - **Fit, then predict:** `model.fit(X_train, y_train)` trains the `LogisticRegression` model on the training data, and `model.predict(X_test)` makes predictions on the test data.
 - **Checking accuracy:** `accuracy_score(y_test, preds)` compares the model's predictions to the real test answers to give a simple score between `0.0` and `1.0`.
 
-### 05_pytorch_linear.py
+### 05_pytorch_linear.py - 
 ## What I learned 
 - **Repeatable random setup:** `torch.manual_seed(42)` fixes PyTorch's random numbers so you get the same fake input data and starting weights every time you run the script.
 - **Batch shape:** `torch.randn(4, 3)` creates a 2D tensor with 4 rows (samples) and 3 columns (features), matching the shape `(4, 3)`.
