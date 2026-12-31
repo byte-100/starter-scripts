@@ -1,18 +1,14 @@
 # Starter Scripts
-
 A collection of small Python scripts for practicing data work, automation, and interview prep inside an isolated virtual environment.
 
-
 ## Project Structure
-
 - `scripts/` — Individual scripts to run in the .venv 
 - `data/` — Sample input files (like CSV logs)
 - `docs/` — Notes and reference terms (like `glossary.md`)
 - `requirements.txt` — Python packages needed to run the scripts
 
-## Quick Start (Running Scripts)
 
-## 01_Pandas_Summary 
+## 01_Pandas_Summary.py
 ## What I Learned
 - **Where `.gitignore` goes matters:** If your `.venv` folder is at the top level of your repo, your `.gitignore` file needs to be there too. Otherwise, Git tries to track thousands of extra files.
 - **Greyed-out files are a good sign:** Seeing `.venv` dimmed in VS Code just means Git is ignoring it like it should—Python can still use it normally.
@@ -28,7 +24,7 @@ python -m pip install -r starter-scripts/requirements.txt
 python starter-scripts/scripts/01_pandas_summary.p
 ```
 
-## 02_numpy_metric
+## 02_numpy_metric.py
 ## What I Learned 
 - **NumPy arrays vs. Python lists:** `np.array(...)` lets you do math across a whole list of numbers at once instead of writing a `for` loop.
 - **Quick stats built in:** `.mean()` gives the average and `.std()` gives the standard deviation (how spread out the scores are), so you don't have to calculate them by hand.
