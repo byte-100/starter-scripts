@@ -47,14 +47,14 @@ python starter-scripts/scripts/01_pandas_summary.p
 - **Fit, then predict:** `model.fit(X_train, y_train)` trains the `LogisticRegression` model on the training data, and `model.predict(X_test)` makes predictions on the test data.
 - **Checking accuracy:** `accuracy_score(y_test, preds)` compares the model's predictions to the real test answers to give a simple score between `0.0` and `1.0`.
 
-### 05_pytorch_linear.py - 
+### 05_pytorch_linear.py - Implemented a foundational PyTorch linear model (pytorch_linear_demo.py) demonstrating reproducible seeding, tensor shape validation, and forward-pass inference
 ## What I learned 
 - **Repeatable random setup:** `torch.manual_seed(42)` fixes PyTorch's random numbers so you get the same fake input data and starting weights every time you run the script.
 - **Batch shape:** `torch.randn(4, 3)` creates a 2D tensor with 4 rows (samples) and 3 columns (features), matching the shape `(4, 3)`.
 - **Linear layer math:** `nn.Linear(3, 1)` takes 3 input features per row and outputs 1 number per row using learned weights plus a bias (`(4, 3)` in → `(4, 1)` out).
 - **Detaching for printing:** `.detach()` returns a tensor view disconnected from the autograd computation graph, which is a clean habit when inspecting outputs outside training loops.
 
-### 06_keras_model.py
+### 06_keras_model.py - Created a TensorFlow/Keras Sequential network (keras_model_demo.py) with ReLU and sigmoid layers to run probability-based inference on structured numeric inputs
 ## What I learned 
 - **Explicit input shape:** `tf.keras.layers.Input(shape=(2,))` defines that each row has 2 features, letting Keras build the layer weights right away.
 - **Stacking layers in order:** `tf.keras.Sequential([...])` passes data straight from one layer to the next—here, a hidden `Dense(8)` layer into a `Dense(1)` output layer.
